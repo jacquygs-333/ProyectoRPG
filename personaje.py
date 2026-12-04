@@ -20,13 +20,13 @@ class Personaje:
         if danio < 0:
             return
         self.__vida = max(0, self.__vida - danio)
-        print(f"{self.nombre} recibe {danio} de daño. Vida restante: {self.__vida}")
+        print(f"{self.nombre} recibe {danio} de daño. Vida restante: {self.__vida}/{self.vida_maxima}")
     
     def curar(self, cantidad):
-        if cantidad <0:
+        if cantidad < 0:
             return
         self.__vida = min(self.vida_maxima, self.__vida + cantidad)
-        print(f"{self.nombre} recupera {cantidad} de vida. Vida: {self.__vida}")
+        print(f"{self.nombre} recupera {cantidad} de vida. Vida: {self.__vida}/{self.vida_maxima}")
 
     def esta_vivo(self):
         return self.__vida > 0
