@@ -2,15 +2,23 @@ from arma import Arma
 from objeto import Objeto
 from personaje import Personaje
 from combate import Combate
+from heroes import Guerrero, Mago
 
-espada = Arma("Espada de hierro", 12)
-navaja = Arma("Navaja", 6)
+print("Elige personaje:")
+print("1. Guerrero (20 de vida)")
+print("2. Mago (80 de vida, Bolda de Fuego)")
+eleccion = input("Opción: ")
 
-heroe = Personaje("Link", 100, espada)
+if eleccion == "1":
+    heroe = Guerrero("Bjorn", Arma("Espada de hierro", 30))
+else:
+    heroe = Mago("Merlin", Arma("Bastón de madera", 80))
+    
 heroe.inventario.agregar_item(Objeto("Poción pequeña", 20))
 heroe.inventario.agregar_item(Objeto("Poción mediana", 40))
 
-goblin = Personaje('Goblin', 50, navaja)
+Golem = Personaje('Golem', 50, Arma("Navaja", 10))
 
-combate = Combate(heroe, goblin)
-combate.iniciar()
+Combate(heroe, Golem).iniciar()
+
+
